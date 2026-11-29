@@ -54,6 +54,9 @@ def walk_tokens(
     current_type = node.get("$type", node.get("type", inherited_type))
     is_token, value = token_value(node)
     if is_token:
+        # Tokens Studio can write its plural type name even with W3C DTCG enabled.
+        if current_type == "fontFamilies":
+            current_type = "fontFamily"
         yield {
             "segments": path,
             "type": current_type or "unknown",
