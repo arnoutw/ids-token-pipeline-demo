@@ -53,7 +53,7 @@ The demo uses Tokens Studio's single-file format. Git is the build and release s
 2. In Tokens Studio, choose **Styles & Variables → Import variables**. Select both Core modes, all three Platform modes and the Semantic collection. Enable **Convert numbers to dimensions**, review the import and choose **Import all**.
 3. Without Tokens Studio branching, choose **Load and export → Export to file/folder → Single file**, then enable **All token sets** and **Include parent key**. Reconcile the export with `tokens/tokens.json` and commit the reviewed changes on the branch. Button spacing belongs to the Platform sets. If the export still includes the old Core spacing variables from the Figma file, leave those entries out of the reviewed JSON to avoid duplicate CSS names.
 
-   With Tokens Studio branching enabled, you can also sync directly to the review branch using this provider configuration.
+   To sync directly, create the review branch in Git and set it as the provider's default branch. Tokens Studio's in-plugin branch switcher requires a paid plan.
 
    | Field | Value |
    |---|---|
@@ -82,7 +82,7 @@ Semantic.button.primary.background.default
 
 Under `button/primary`, each background state has its own token. The label and ring colours use `text` and `focus-ring`. The ring is 3px on web and kiosk and 5px on onboard, with a 2px gap. Leave at least 7px of clearance wherever an ancestor clips content. The build checks the ring colour against the light surfaces in the demo.
 
-The same `typography/control/font-family` role resolves to `font/family/ui` in the active brand mode. Web, Kiosk and Onboard each set their own minimum size, padding, text size, line height and focus ring width. The documentation captions use a common style and sit next to the button instances in the specimen. Figma may import font-family variables as generic text tokens. Keep `$type: "fontFamily"` when reconciling them so the CSS build quotes multiword family names correctly.
+The same `typography/control/font-family` role resolves to `font/family/ui` in the active brand mode. Web, Kiosk and Onboard each set their own minimum size, padding, text size, line height and focus ring width. The documentation captions use a common style and sit next to the button instances in the specimen. The build accepts both the `fontFamily` type and the `fontFamilies` spelling written by Tokens Studio. When reconciling a Figma import, convert generic text tokens to the Font Family type so the CSS build quotes multiword family names correctly.
 
 The demo uses 48px, 64px and 56px minimum heights for Web, Kiosk and Onboard. These are demo values. Product teams validate hit areas, contrast, text fit and focus on their actual devices. The kiosk simulates a print action. The onboard example supports touch and demonstrates directional focus between two buttons with arrow keys and native Enter or Space activation.
 
